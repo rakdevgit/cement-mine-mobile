@@ -1,0 +1,44 @@
+//Stateless Widget
+class DashboardPage extends StatelessWidget {
+  const DashboardPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+          body: Container(
+        padding: EdgeInsets.only(top: 19.h, left: 16.w, right: 16.w),
+        width: double.infinity,
+        height: double.infinity,
+        child: ListView(
+          children: [],
+        ),
+      )),
+    );
+  }
+}
+
+//Stateful Widget
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+          body: Container(
+        padding: EdgeInsets.only(top: 19.h, left: 16.w, right: 16.w),
+        width: double.infinity,
+        height: double.infinity,
+        child: ListView(
+          children: [],
+        ),
+      )),
+    );
+  }
+}

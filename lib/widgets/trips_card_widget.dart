@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:oremetrics/models/task_model.dart';
+import 'package:resize/resize.dart';
+
+import '../const/constant.dart';
+
+class TripsCardWidget extends StatelessWidget {
+  const TripsCardWidget({super.key, required this.trip});
+  final TaskModel trip;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 328.w,
+      height: 126.h,
+      padding: const EdgeInsets.all(10),
+      decoration: ShapeDecoration(
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(width: 1, color: Color(0xFFEBEBEB)),
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  trip.material == 'Mineral'?
+                  SvgPicture.asset('assets/icons/stone.svg', width: 20.w, height: 20.h):
+                  SvgPicture.asset('assets/icons/waste.svg', width: 17.w, height: 17.h),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  Text(
+                    trip.dumperID ?? '',
+                    style: const TextStyle(
+                      color: Color(0xFF1E1E1E),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      height: 0,
+                    ),
+                  ),
+                ],
+              ),
+              Container(
+                width: 77,
+                height: 25,
+                alignment: Alignment.center,
+                decoration: ShapeDecoration(
+                  color: const Color(0xFFF49025),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: const Text(
+                  'InProgress',
+                  style: TextStyle(
+                    color: Color(0xFF1E1E1E),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    height: 0,
+                  ),
+                ),
+              )
+            ],
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          const Divider(
+            color: Color(0xFFEBEBEB),
+            height: 0.5,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 150,
+                height: 25,
+                child: ListTile(
+                  leading: Icon(Icons.navigation_outlined,
+                      color: darkGrey, size: 16),
+                  horizontalTitleGap: 2,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    trip.pitID ?? '',
+                    style: const TextStyle(
+                      color: Color(0xFF757575),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      height: 0,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 150,
+                height: 25,
+                child: ListTile(
+                  leading: Icon(Icons.location_on_outlined,
+                      color: darkGrey, size: 16),
+                  horizontalTitleGap: 2,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    trip.destination ?? '',
+                    style: const TextStyle(
+                      color: Color(0xFF757575),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      height: 0,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(
+            width: 300,
+            height: 25,
+            child: ListTile(
+              leading:
+                  Icon(Icons.person_outline_rounded, color: darkGrey, size: 16),
+              horizontalTitleGap: 2,
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                trip.dumperOperator ?? '',
+                style: const TextStyle(
+                  color: Color(0xFF757575),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  height: 0,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 300,
+            height: 25,
+            child: ListTile(
+              leading:
+                  Icon(Icons.access_time_outlined, color: darkGrey, size: 16),
+              horizontalTitleGap: 2,
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                trip.loadingEndTime ?? '',
+                style: const TextStyle(
+                  color: Color(0xFF757575),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  height: 0,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
