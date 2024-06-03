@@ -10,7 +10,8 @@ class Screen extends StatelessWidget {
       this.floatingActionButton,
       this.image,
       this.padding,
-      this.safeArea});
+      this.safeArea,
+      this.physics});
   final List<Widget> children;
   final AppBar? appBar;
   final ScrollController? scrollController;
@@ -18,6 +19,7 @@ class Screen extends StatelessWidget {
   final DecorationImage? image;
   final EdgeInsetsGeometry? padding;
   final bool? safeArea;
+  final ScrollPhysics? physics;
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -32,9 +34,7 @@ class Screen extends StatelessWidget {
             image: image,
           ),
           child: ListView(
-            physics: scrollController != null
-                ? const NeverScrollableScrollPhysics()
-                : null,
+            physics: physics,
             controller: scrollController,
             padding: padding,
             children: children,

@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:oremetrics/screens/login_screen.dart';
 import 'package:resize/resize.dart';
 import 'const/constant.dart';
-import 'screens/tab_screen.dart';
 
 final theme = ThemeData(
   useMaterial3: true,
@@ -40,6 +39,14 @@ class MyApp extends StatelessWidget {
       DeviceOrientation.portraitDown,
     ]);
     return MaterialApp(
+      builder: (BuildContext context, Widget? child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(1.0),
+          ), 
+          child: child ?? const SizedBox(),
+        );
+      },
       title: 'Ore Metric',
       theme: theme,
       debugShowCheckedModeBanner: false,

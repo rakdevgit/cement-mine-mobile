@@ -12,126 +12,129 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        body: Stack(
-          alignment: AlignmentDirectional.topEnd,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Stack(
-                  alignment: AlignmentDirectional.bottomCenter,
-                  children: [
-                    SizedBox(
-                      height: 190.h,
-                      child: Container(
-                        width: 360.w,
-                        height: 190.h,
-                        padding: EdgeInsets.only(bottom: 40.h),
-                        decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(20),
-                            bottomRight: Radius.circular(20),
-                          ),
-                        ),
-                        child: Image.asset(
-                          'assets/images/profilebackground.png',
-                          fit: BoxFit.cover,
-                          alignment: Alignment.bottomLeft,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      height: 100,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white, width: 2),
-                        shape: BoxShape.circle,
-                        image: const DecorationImage(
-                            image: AssetImage('assets/images/dp.jpg')),
-                      ),
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Text(
-                  'Prajwal Pandey',
-                  style: TextStyle(
-                    color: Color(0xFF1E1E1E),
-                    fontSize: 20,
-                    fontFamily: 'Open Sans',
-                    fontWeight: FontWeight.w500,
-                    height: 0,
-                  ),
-                ),
-                const Text(
-                  'Mine Supervisor | Department of Mining',
-                  style: TextStyle(
-                    color: Color(0xFF898989),
-                    fontSize: 12,
-                    fontFamily: 'Open Sans',
-                    fontWeight: FontWeight.w400,
-                    height: 0,
-                  ),
-                ),
-                const SizedBox(
-                  height: 40,
-                ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: Column(
+        body: SingleChildScrollView(
+          child: Stack(
+            alignment: AlignmentDirectional.topEnd,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Stack(
+                    alignment: AlignmentDirectional.bottomCenter,
                     children: [
-                      const TextFieldWidget(hint: 'Mine ID', text: '665321'),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      TextFieldWidget(
-                          icon: Icon(
-                            Icons.mail_outline,
-                            color: primaryColor,
+                      SizedBox(
+                        height: 190.h,
+                        child: Container(
+                          width: 360.w,
+                          height: 190.h,
+                          padding: EdgeInsets.only(bottom: 40.h),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(20),
+                              bottomRight: Radius.circular(20),
+                            ),
                           ),
-                          hint: 'Email',
-                          text: 'Rahulp@gmail.com'),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      TextFieldWidget(
-                          icon: Icon(
-                            Icons.call_outlined,
-                            color: primaryColor,
+                          child: Image.asset(
+                            'assets/images/profilebackground.png',
+                            fit: BoxFit.cover,
+                            alignment: Alignment.bottomLeft,
                           ),
-                          text: '9234567890'),
-                      const SizedBox(
-                        height: 20,
+                        ),
                       ),
-                      TextFieldWidget(
-                          icon: Icon(
-                            Icons.location_on_outlined,
-                            color: primaryColor,
-                          ),
-                          hint: 'Email',
-                          text: '251, London Street, Nagpur, 440033'),
+                      Container(
+                        height: 100,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white, width: 2),
+                          shape: BoxShape.circle,
+                          image: const DecorationImage(
+                              image: AssetImage('assets/images/dp.jpg')),
+                        ),
+                      )
                     ],
                   ),
-                )
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: IconButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const LoginScreen()));
-                  },
-                  icon: Icon(
-                    Icons.logout,
-                    color: primaryColor,
-                    size: 30,
-                  )),
-            )
-          ],
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  const Text(
+                    'Prajwal Pandey',
+                    style: TextStyle(
+                      color: Color(0xFF1E1E1E),
+                      fontSize: 20,
+                      fontFamily: 'Open Sans',
+                      fontWeight: FontWeight.w500,
+                      height: 0,
+                    ),
+                  ),
+                  const Text(
+                    'Mine Supervisor | Department of Mining',
+                    style: TextStyle(
+                      color: Color(0xFF898989),
+                      fontSize: 12,
+                      fontFamily: 'Open Sans',
+                      fontWeight: FontWeight.w400,
+                      height: 0,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    child: Column(
+                      children: [
+                        const TextFieldWidget(hint: 'Mine ID', text: '665321'),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        TextFieldWidget(
+                            icon: Icon(
+                              Icons.mail_outline,
+                              color: primaryColor,
+                            ),
+                            hint: 'Email',
+                            text: 'Rahulp@gmail.com'),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        TextFieldWidget(
+                            icon: Icon(
+                              Icons.call_outlined,
+                              color: primaryColor,
+                            ),
+                            text: '9234567890'),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        TextFieldWidget(
+                            icon: Icon(
+                              Icons.location_on_outlined,
+                              color: primaryColor,
+                            ),
+                            hint: 'Email',
+                            text: '251, London Street, Nagpur, 440033'),
+                            const SizedBox(height: 30),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: IconButton(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const LoginScreen()));
+                    },
+                    icon: Icon(
+                      Icons.logout,
+                      color: primaryColor,
+                      size: 30,
+                    )),
+              )
+            ],
+          ),
         ),
       ),
     );

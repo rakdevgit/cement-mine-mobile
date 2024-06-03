@@ -12,8 +12,7 @@ class TripsCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 328.w,
-      height: 126.h,
+      height: 150,
       padding: const EdgeInsets.all(10),
       decoration: ShapeDecoration(
         shape: RoundedRectangleBorder(

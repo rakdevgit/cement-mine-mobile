@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:oremetrics/const/constant.dart';
 import 'package:oremetrics/widgets/custom_card.dart';
+import 'package:resize/resize.dart';
 
 import '../data/line_chart_data.dart';
 
@@ -13,7 +14,7 @@ class LineChartCard extends StatelessWidget {
     final data = LineData();
 
     return CustomCardWidget(
-      padding: const EdgeInsets.all(10),
+      padding: EdgeInsets.all(10.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

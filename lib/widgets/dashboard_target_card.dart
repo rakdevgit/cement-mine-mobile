@@ -21,7 +21,6 @@ class DashboardTargetCard extends StatelessWidget {
                   iconPath: 'assets/icons/mining.svg'),
               SizedBox(
                 width: 141.w,
-                height: 29.h,
                 child: const Text(
                   'TARGET',
                   style: TextStyle(
@@ -45,7 +44,7 @@ class DashboardTargetCard extends StatelessWidget {
               text: 'Completed',
               color: Color(0xFF0091E7),
               value: 33,
-              progress: 33/50),
+              progress: 33 / 50),
           const SizedBox(height: 10),
         ],
       ),

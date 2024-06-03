@@ -37,7 +37,7 @@ class TimerFrame extends StatelessWidget {
         alignment: Alignment.center,
         child: Text(
           text,
-          style: const TextStyle(
+          style:  const TextStyle(
             color: Color(0xFF303030),
             fontSize: 38,
             fontWeight: FontWeight.w700,
