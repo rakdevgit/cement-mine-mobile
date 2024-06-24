@@ -4,14 +4,14 @@ import 'package:oremetrics/models/lock_model.dart';
 class Lock extends StateNotifier<LockModel> {
   Lock()
       : super(LockModel(
-          pitIDisFixed: false,
+          pitisFixed: false,
           pitBenchLocationisFixed: false,
-          loadingUnitIDisFixed: false,
+          loadingUnitisFixed: false,
           loadingOperatorisFixed: false,
         ));
 
   void fixPitID(bool value) {
-    state = state.copyWith(pitIDisFixed: value);
+    state = state.copyWith(pitisFixed: value);
   }
 
   void fixPitBenchLocation(bool value) {
@@ -19,7 +19,7 @@ class Lock extends StateNotifier<LockModel> {
   }
 
   void fixLoadingUnitID(bool value) {
-    state = state.copyWith(loadingUnitIDisFixed: value);
+    state = state.copyWith(loadingUnitisFixed: value);
   }
 
   void fixLoadingOperator(bool value) {

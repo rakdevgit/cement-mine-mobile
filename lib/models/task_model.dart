@@ -1,24 +1,26 @@
+import 'package:oremetrics/models/initial_form_model.dart';
+
 class TaskModel {
-  String? pitID;
-  String? pitBenchLocation;
-  String? loadingUnitID;
-  String? loadingOperator;
+  Pit? pit;
+  Bench? pitBenchLocation;
+  Loading? loadingUnit;
+  Operator? loadingOperator;
   String? material;
   String? subGrade;
-  String? dumperID;
-  String? dumperOperator;
+  Dumper? dumper;
+  Operator? dumperOperator;
   String? loadingStartTime;
   String? loadingEndTime;
-  String? destination;
+  Destination? destination;
 
   TaskModel({
-    required this.pitID,
+    required this.pit,
     required this.pitBenchLocation,
-    required this.loadingUnitID,
+    required this.loadingUnit,
     required this.loadingOperator,
     required this.material,
     required this.subGrade,
-    required this.dumperID,
+    required this.dumper,
     required this.dumperOperator,
     required this.loadingStartTime,
     required this.loadingEndTime,
@@ -26,26 +28,26 @@ class TaskModel {
   });
 
   TaskModel copyWith({
-    String? pitID,
-    String? pitBenchLocation,
-    String? loadingUnitID,
-    String? loadingOperator,
-    String? material,
-    String? subGrade,
-    String? dumperID,
-    String? dumperOperator,
-    String? loadingStartTime,
-    String? loadingEndTime,
-    String? destination,
+  Pit? pit,
+  Bench? pitBenchLocation,
+  Loading? loadingUnit,
+  Operator? loadingOperator,
+  String? material,
+  String? subGrade,
+  Dumper? dumper,
+  Operator? dumperOperator,
+  String? loadingStartTime,
+  String? loadingEndTime,
+  Destination? destination,
   }) {
     return TaskModel(
-      pitID: pitID ?? this.pitID,
+      pit: pit ?? this.pit,
       pitBenchLocation: pitBenchLocation ?? this.pitBenchLocation,
-      loadingUnitID: loadingUnitID ?? this.loadingUnitID,
+      loadingUnit: loadingUnit ?? this.loadingUnit,
       loadingOperator: loadingOperator ?? this.loadingOperator,
       material: material ?? this.material,
       subGrade: subGrade == 'null' ? null : subGrade ?? this.subGrade ,
-      dumperID: dumperID ?? this.dumperID,
+      dumper: dumper ?? this.dumper,
       dumperOperator: dumperOperator ?? this.dumperOperator,
       loadingStartTime: loadingStartTime ?? this.loadingStartTime,
       loadingEndTime: loadingEndTime ?? this.loadingEndTime,

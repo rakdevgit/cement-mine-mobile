@@ -1,21 +1,33 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oremetrics/widgets/line_chart_card.dart';
 import 'package:resize/resize.dart';
 
-
-import '../data/dummy_data.dart';
+import '../Provider/initial_form_provider.dart';
 import '../widgets/dashboard_material_card.dart';
 import '../widgets/dashboard_target_card.dart';
 import '../widgets/dashboard_top.dart';
 import '../widgets/page.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    String material = 'Mineral';
+    final formdata = ref.watch(initialFormProvider);
+
+    formdata.when(
+      data: (completeData) {
+        material = completeData?.data?.material?.first ?? 'Mineral';
+      },
+      loading: () => null,
+      error: (error, stack) {
+        print(error);
+      },
+    );
     return Screen(
       children: [
         const SizedBox(height: 19),
@@ -36,7 +48,7 @@ class DashboardPage extends StatelessWidget {
          Row(
           children: [
             DashboardMaterialCardWidget(
-              title: material[0],
+              title: material,
               iconPath: 'assets/icons/stone.svg',
               value: 23,
               boxColor: const Color(0xFFFFF6DD),

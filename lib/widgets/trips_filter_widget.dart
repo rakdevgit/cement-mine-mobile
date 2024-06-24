@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../Provider/initial_form_provider.dart';
 import '../Provider/selected_tripfilter_provider.dart';
 import '../const/constant.dart';
 
@@ -9,7 +10,19 @@ class TripsFilterWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    String? material = 'Mineral';
     final filterapplies = ref.watch(selectedTripTypeProvider);
+    final formdata = ref.watch(initialFormProvider);
+
+    formdata.when(
+      data: (completeData) {
+        material = completeData?.data?.material?.first ?? 'Mineral';
+      },
+      loading: () => null,
+      error: (error, stack) {
+        print(error);
+      },
+    );
     return Row(
       children: [
         GestureDetector(
@@ -62,8 +75,8 @@ class TripsFilterWidget extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
-            child: const Text(
-              'Minerals',
+            child:  Text(
+              material??'Mineral',
               style: TextStyle(
                 color: Color(0xFF303030),
                 fontSize: 16,

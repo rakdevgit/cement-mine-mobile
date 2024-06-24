@@ -1,4 +1,4 @@
-package com.oreMetrics.app.oremetrics
+package com.example.oremetrics
 
 import io.flutter.embedding.android.FlutterActivity
 

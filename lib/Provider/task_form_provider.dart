@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oremetrics/models/initial_form_model.dart';
 
 import '../models/task_model.dart';
 import 'lock_provider.dart';
@@ -6,31 +7,31 @@ import 'lock_provider.dart';
 class TaskForm extends StateNotifier<TaskModel> {
   TaskForm()
       : super(TaskModel(
-            pitID: null,
+            pit: null,
             pitBenchLocation: null,
-            loadingUnitID: null,
+            loadingUnit: null,
             loadingOperator: null,
             material: null,
             subGrade: null,
-            dumperID: null,
+            dumper: null,
             dumperOperator: null,
             loadingStartTime: null,
             loadingEndTime: null,
             destination: null));
 
-  void setPitID(String value) {
-    state = state.copyWith(pitID: value);
+  void setpit(Pit value) {
+    state = state.copyWith(pit: value);
   }
 
-  void setPitBenchLocation(String value) {
+  void setPitBenchLocation(Bench value) {
     state = state.copyWith(pitBenchLocation: value);
   }
 
-  void setLoadingUnitID(String value) {
-    state = state.copyWith(loadingUnitID: value);
+  void setloadingUnit(Loading value) {
+    state = state.copyWith(loadingUnit: value);
   }
 
-  void setLoadingOperator(String value) {
+  void setLoadingOperator(Operator value) {
     state = state.copyWith(loadingOperator: value);
   }
 
@@ -42,11 +43,11 @@ class TaskForm extends StateNotifier<TaskModel> {
     state = state.copyWith(subGrade: value);
   }
 
-  void setDumperID(String value) {
-    state = state.copyWith(dumperID: value);
+  void setdumper(Dumper value) {
+    state = state.copyWith(dumper: value);
   }
 
-  void setDumperOperator(String value) {
+  void setDumperOperator(Operator value) {
     state = state.copyWith(dumperOperator: value);
   }
 
@@ -58,23 +59,22 @@ class TaskForm extends StateNotifier<TaskModel> {
     state = state.copyWith(loadingEndTime: value);
   }
 
-  void setDestination(String value) {
+  void setDestination(Destination value) {
     state = state.copyWith(destination: value);
   }
 
   void reset(WidgetRef ref) {
     final lockState = ref.read(lockProvider);
     state = TaskModel(
-        pitID: lockState.pitIDisFixed ? state.pitID : null,
+        pit: lockState.pitisFixed ? state.pit : null,
         pitBenchLocation:
             lockState.pitBenchLocationisFixed ? state.pitBenchLocation : null,
-        loadingUnitID:
-            lockState.loadingUnitIDisFixed ? state.loadingUnitID : null,
+        loadingUnit: lockState.loadingUnitisFixed ? state.loadingUnit : null,
         loadingOperator:
             lockState.loadingOperatorisFixed ? state.loadingOperator : null,
         material: null,
         subGrade: null,
-        dumperID: null,
+        dumper: null,
         dumperOperator: null,
         loadingStartTime: null,
         loadingEndTime: null,

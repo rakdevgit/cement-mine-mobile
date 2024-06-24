@@ -8,18 +8,22 @@ import '../Provider/lock_provider.dart';
 class DropDownWidget extends ConsumerStatefulWidget {
   const DropDownWidget({
     super.key,
+    this.itemAsString,
     required this.hint,
     required this.options,
     this.onChanged,
+    this.filterfn,
     this.showSearchBox = false,
     this.isfixed,
-    required this.selectedItem,
+    this.selectedItem,
     this.enabled = true,
   });
+  final String Function(dynamic)? itemAsString;
   final String? selectedItem;
   final String hint;
-  final List<String> options;
+  final List<dynamic>? options;
   final void Function(dynamic)? onChanged;
+  final bool Function(dynamic, String)? filterfn;
   final bool showSearchBox;
   final bool? isfixed;
   final bool enabled;
@@ -32,7 +36,8 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
   Widget build(BuildContext context) {
     return DropdownSearch(
         enabled: widget.enabled,
-        selectedItem: widget.selectedItem,
+        filterFn: widget.filterfn,
+        // selectedItem: widget.selectedItem,
         clearButtonProps: ClearButtonProps(
           icon: widget.isfixed != null
               ? widget.isfixed!
@@ -65,11 +70,15 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
           },
         ),
         popupProps: PopupProps.menu(
-          showSearchBox: widget.options.length > 5,
+          showSearchBox:
+              (widget.options?.length ?? 0) > 5 ? widget.showSearchBox : false,
           searchDelay: Duration.zero,
           constraints: BoxConstraints.tightForFinite(
-              height:
-                  widget.options.length < 5 ? widget.options.length * 60 : 300),
+              height: (widget.options?.length ?? 0) == 0
+                  ? 60
+                  : (widget.options?.length ?? 0) < 5
+                      ? (widget.options?.length ?? 0) * 60
+                      : 300),
           searchFieldProps: TextFieldProps(
             maxLines: 1,
             decoration: InputDecoration(
@@ -89,7 +98,8 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
             contentPadding: const EdgeInsets.all(15),
           ),
         ),
-        items: widget.options,
+        items: widget.options ?? [],
+        itemAsString: widget.itemAsString ?? (item) => item.toString(),
         onChanged: widget.onChanged);
   }
 }

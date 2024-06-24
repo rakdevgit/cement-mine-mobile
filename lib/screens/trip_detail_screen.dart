@@ -21,7 +21,7 @@ class TripDetailScreen extends StatelessWidget {
           elevation: 0,
           surfaceTintColor: Colors.transparent,
           title: Text(
-            trip.dumperID ?? 'Trip Details',
+            trip.dumper?.dumperNumber ?? 'Trip Details',
             style: const TextStyle(
               color: Color(0xFF1E1E1E),
               fontSize: 22,
@@ -45,28 +45,28 @@ class TripDetailScreen extends StatelessWidget {
           ),
           TripDetailsRow(
             title: 'Pit ID',
-            value: trip.pitID ?? 'N/A',
+            value: trip.pit?.pitName ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
           ),
           TripDetailsRow(
             title: 'Pit Bench Location',
-            value: trip.pitBenchLocation ?? 'N/A',
+            value: trip.pitBenchLocation?.benchName ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
           ),
           TripDetailsRow(
             title: 'Unit Loading ID',
-            value: trip.loadingUnitID ?? 'N/A',
+            value: trip.loadingUnit?.unitId ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
           ),
           TripDetailsRow(
             title: 'Loading Operator',
-            value: trip.loadingOperator ?? 'N/A',
+            value: trip.loadingOperator?.operatorName ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
@@ -91,14 +91,14 @@ class TripDetailScreen extends StatelessWidget {
           ),
           TripDetailsRow(
             title: 'Dumper ID',
-            value: trip.dumperID ?? 'N/A',
+            value: trip.dumper?.dumperNumber ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
           ),
           TripDetailsRow(
             title: 'Dumper Operator',
-            value: trip.dumperOperator ?? 'N/A',
+            value: trip.dumperOperator?.operatorName ?? 'N/A',
           ),
           const SizedBox(
             height: 30,
@@ -119,7 +119,7 @@ class TripDetailScreen extends StatelessWidget {
           ),
           TripDetailsRow(
             title: 'Destination',
-            value: trip.destination ?? 'N/A',
+            value: trip.destination?.destinationName ?? 'N/A',
           )
         ]);
   }

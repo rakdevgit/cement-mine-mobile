@@ -31,22 +31,22 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   login() async {
-    // var api = ApiService();
-    // var response =
-    //     await api.doLogin(empId: empId.text, password: password.text);
-    // if (response == null) {
-    //   ScaffoldMessenger.of(context).showSnackBar(
-    //     const SnackBar(
-    //       content: Text('Invalid Credentials'),
-    //     ),
-    //   );
-    // } else {
-    //   SharedPreferences prefs = await SharedPreferences.getInstance();
-    //   String loginData = response.toJson();
-    //   prefs.setString('loginData', loginData);
+    var api = ApiService();
+    var response =
+        await api.doLogin(empId: empId.text, password: password.text);
+    if (response == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Invalid Credentials'),
+        ),
+      );
+    } else {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      String loginData = response.toJson();
+      prefs.setString('loginData', loginData);
       Navigator.pushReplacement(
           context, MaterialPageRoute(builder: (context) => const TabsScreen()));
-    // }
+    }
   }
 
   bool notvalid() {

@@ -1,17 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:oremetrics/models/task_model.dart';
 import 'package:resize/resize.dart';
 
+import '../Provider/initial_form_provider.dart';
 import '../const/constant.dart';
-import '../data/dummy_data.dart';
 
-class TripsCardWidget extends StatelessWidget {
+class TripsCardWidget extends ConsumerWidget {
   const TripsCardWidget({super.key, required this.trip});
   final TaskModel trip;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context ,ref ) {
+    final formdata = ref.watch(initialFormProvider);
+    String? material = 'Mineral';
+    formdata.when(
+      data: (completeData) {
+        material = completeData?.data?.material?.first ?? 'Mineral';
+      },
+      loading: () => null,
+      error: (error, stack) {
+        print(error);
+      },
+    );
     return Container(
       height: 150,
       padding: const EdgeInsets.all(10),
@@ -29,14 +41,14 @@ class TripsCardWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  trip.material == material[0]?
+                  trip.material == material?
                   SvgPicture.asset('assets/icons/stone.svg', width: 20.w, height: 20.h):
                   SvgPicture.asset('assets/icons/waste.svg', width: 17.w, height: 17.h),
                   const SizedBox(
                     width: 10,
                   ),
                   Text(
-                    trip.dumperID ?? '',
+                    trip.dumper?.dumperNumber ?? '',
                     style: const TextStyle(
                       color: Color(0xFF1E1E1E),
                       fontSize: 16,
@@ -88,7 +100,7 @@ class TripsCardWidget extends StatelessWidget {
                   horizontalTitleGap: 2,
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    trip.pitID ?? '',
+                    trip.pit?.pitName ?? '',
                     style: const TextStyle(
                       color: Color(0xFF757575),
                       fontSize: 14,
@@ -107,7 +119,7 @@ class TripsCardWidget extends StatelessWidget {
                   horizontalTitleGap: 2,
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    trip.destination ?? '',
+                    trip.destination?.destinationName ?? '',
                     style: const TextStyle(
                       color: Color(0xFF757575),
                       fontSize: 14,
@@ -128,7 +140,7 @@ class TripsCardWidget extends StatelessWidget {
               horizontalTitleGap: 2,
               contentPadding: EdgeInsets.zero,
               title: Text(
-                trip.dumperOperator ?? '',
+                trip.dumperOperator?.operatorName ?? '',
                 style: const TextStyle(
                   color: Color(0xFF757575),
                   fontSize: 14,

@@ -16,8 +16,7 @@ import '../Provider/current_step_provider.dart';
 import '../Provider/lock_provider.dart';
 import '../Provider/task_form_provider.dart';
 import '../const/constant.dart';
-import '../data/dummy_data.dart';
-// import '../models/initial_form_model.dart';
+import '../models/initial_form_model.dart';
 import '../widgets/page.dart';
 
 class NewTaskPage extends ConsumerStatefulWidget {
@@ -33,14 +32,16 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
   final Stopwatch _stopwatch = Stopwatch();
   Timer? _timer;
   String requiredTime = '00:00:00';
-  // List<Pit?> pit = [];
-  // List<Loading?> loadingUnit = [];
-  // List<Operator?> loadingOperator = [];
-  // List<String?> material = [];
-  // List<Dumper?> dumper = [];
-  // List<Operator?> dumperOperator = [];
-  // List<Destination?> destinationStockpile = [];
-  // List<Destination?> destinationWaste = [];
+  List<Pit?> pit = [];
+  List<Bench?>? pitBench = [];
+  List<Loading?> loadingUnit = [];
+  List<Operator?> loadingOperator = [];
+  List<String?> material = [];
+  List<String?> subGrade = [];
+  List<Dumper?> dumper = [];
+  List<Operator?> dumperOperator = [];
+  List<Destination?> destinationStockpile = [];
+  List<Destination?> destinationWaste = [];
 
   @override
   void dispose() {
@@ -50,24 +51,26 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
 
   @override
   Widget build(BuildContext context) {
-    // final formdata = ref.watch(initialFormProvider);
-
-    // formdata.when(
-    //   data: (completeData) {
-    //     pit = completeData?.data?.pits ?? [];
-    //     loadingUnit = completeData?.data?.loading ?? [];
-    //     loadingOperator = completeData?.data?.loadingOperator ?? [];
-    //     material = completeData?.data?.material ?? [];
-    //     dumper = completeData?.data?.dumper ?? [];
-    //     dumperOperator = completeData?.data?.dumperOperator ?? [];
-    //     destinationStockpile = completeData?.data?.destinationStockpile ?? [];
-    //     destinationWaste = completeData?.data?.destinationWaste ?? [];
-
-    //     return completeData;
-    //   },
-    //   loading: () => null,
-    //   error: (error, stack) => null,
-    // );
+    final formdata = ref.watch(initialFormProvider);
+    formdata.when(
+      data: (completeData) {
+        pit = completeData?.data?.pits ?? [];
+        pitBench = completeData?.data?.bench ?? [];
+        loadingUnit = completeData?.data?.loading ?? [];
+        loadingOperator = completeData?.data?.loadingOperator ?? [];
+        material = completeData?.data?.material ?? [];
+        subGrade = completeData?.data?.subGrade ?? [];
+        dumper = completeData?.data?.dumper ?? [];
+        dumperOperator = completeData?.data?.dumperOperator ?? [];
+        destinationStockpile = completeData?.data?.destinationStockpile ?? [];
+        destinationWaste = completeData?.data?.destinationWaste ?? [];
+        return completeData;
+      },
+      loading: () => null,
+      error: (error, stack) {
+        print(error);
+      },
+    );
     final currentStep = ref.watch(currentStepProvider);
     final taskForm = ref.watch(taskFormProvider);
     final locks = ref.watch(lockProvider);
@@ -150,24 +153,24 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
           ),
         ),
         floatingActionButton: !editModeOn &&
-                (taskForm.pitID != null &&
+                (taskForm.pit != null &&
                     taskForm.pitBenchLocation != null &&
-                    taskForm.loadingUnitID != null &&
+                    taskForm.loadingUnit != null &&
                     taskForm.loadingOperator != null &&
                     taskForm.material != null &&
                     (taskForm.material == material[0]
                         ? taskForm.subGrade != null
                         : true) &&
-                    taskForm.dumperID != null &&
+                    taskForm.dumper != null &&
                     taskForm.dumperOperator != null)
             ? ButtonWidget(
                 onPressed: (currentStep == 1 &&
-                        (taskForm.pitID == null ||
+                        (taskForm.pit == null ||
                             taskForm.pitBenchLocation == null ||
-                            taskForm.loadingUnitID == null ||
+                            taskForm.loadingUnit == null ||
                             taskForm.loadingOperator == null ||
                             taskForm.material == null ||
-                            taskForm.dumperID == null ||
+                            taskForm.dumper == null ||
                             taskForm.dumperOperator == null))
                     ? null
                     : (currentStep == 4 && taskForm.destination == null)
@@ -236,48 +239,57 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
           const SizedBox(height: 25),
           DropDownWidget(
               hint: "Pit ID",
-              selectedItem: taskForm.pitID,
-              options: pitId,
-              isfixed: locks.pitIDisFixed,
+              // selectedItem: taskForm.pit?.pitName,
+              options: pit,
+              isfixed: locks.pitisFixed,
+              itemAsString: (pit) {
+                return pit.pitName ?? '';
+              },
               onChanged: (value) {
-                ref.read(taskFormProvider.notifier).setPitID(value.toString());
+                ref.read(taskFormProvider.notifier).setpit(value as Pit);
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.pitBenchLocation,
-              hint: "Pit Bench Location",
-              options: pitBenchLocation,
-              isfixed: locks.pitBenchLocationisFixed,
-              onChanged: (value) {
-                ref
-                    .read(taskFormProvider.notifier)
-                    .setPitBenchLocation(value.toString());
-              }),
+            // selectedItem: taskForm.pitBenchLocation?.benchName,
+            hint: "Pit Bench Location",
+            options: pitBench
+                ?.where((element) => element?.pit == taskForm.pit?.id)
+                .toList(),
+            itemAsString: (pitBench) {
+              return pitBench.benchName ?? '';
+            },
+            isfixed: locks.pitBenchLocationisFixed,
+            onChanged: (value) {
+              ref.read(taskFormProvider.notifier).setPitBenchLocation(value);
+            },
+          ),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.loadingUnitID,
+              // selectedItem: taskForm.loadingUnit?.unitId,
               hint: "Loading Unit ID",
-              options: loadingUnitId,
-              isfixed: locks.loadingUnitIDisFixed,
+              options: loadingUnit,
+              itemAsString: (loadingUnit) {
+                return loadingUnit.unitId ?? '';
+              },
+              isfixed: locks.loadingUnitisFixed,
               onChanged: (value) {
-                ref
-                    .read(taskFormProvider.notifier)
-                    .setLoadingUnitID(value.toString());
+                ref.read(taskFormProvider.notifier).setloadingUnit(value);
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.loadingOperator,
+              // selectedItem: taskForm.loadingOperator?.operatorName,
               hint: "Loading Operator",
               options: loadingOperator,
+              itemAsString: (loadingOperator) {
+                return loadingOperator.operatorName ?? '';
+              },
               isfixed: locks.loadingOperatorisFixed,
               onChanged: (value) {
-                ref
-                    .read(taskFormProvider.notifier)
-                    .setLoadingOperator(value.toString());
+                ref.read(taskFormProvider.notifier).setLoadingOperator(value);
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.material,
+              // selectedItem: taskForm.material,
               hint: "Material",
               options: editModeOn ? [] : material,
               onChanged: (value) {
@@ -288,10 +300,10 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                     .read(taskFormProvider.notifier)
                     .setMaterial(value.toString());
               }),
-          taskForm.material == material[0]
+          taskForm.material != null && taskForm.material == material[0]
               ? const SizedBox(height: 25)
               : Container(),
-          taskForm.material == material[0]
+          taskForm.material != null && taskForm.material == material[0]
               ? DropDownWidget(
                   hint: "Sub Grade",
                   options: editModeOn ? [] : subGrade,
@@ -304,23 +316,25 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               : Container(),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.dumperID,
+              // selectedItem: taskForm.dumper?.dumperNumber,
               hint: "Dumper ID",
-              options: dumperId,
+              options: dumper,
+              itemAsString: (dumper) {
+                return dumper.dumperNumber ?? '';
+              },
               onChanged: (value) {
-                ref
-                    .read(taskFormProvider.notifier)
-                    .setDumperID(value.toString());
+                ref.read(taskFormProvider.notifier).setdumper(value);
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              selectedItem: taskForm.dumperOperator,
+              // selectedItem: taskForm.dumperOperator?.operatorName,
               hint: "Dumper Operator",
               options: dumperOperator,
+              itemAsString: (dumperOperator) {
+                return dumperOperator.operatorName ?? '';
+              },
               onChanged: (value) {
-                ref
-                    .read(taskFormProvider.notifier)
-                    .setDumperOperator(value.toString());
+                ref.read(taskFormProvider.notifier).setDumperOperator(value);
               }),
           currentStep == 1 ? SizedBox(height: 110.h) : const SizedBox(),
           currentStep > 1 && !editModeOn
@@ -350,13 +364,18 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                     currentStep > 3 ? const SizedBox(height: 25) : Container(),
                     currentStep > 3
                         ? DropDownWidget(
-                            selectedItem: taskForm.destination,
+                            // selectedItem: taskForm.destination?.destinationName,
                             hint: "Destination",
-                            options: mineraldestination,
+                            options: taskForm.material == material[0]
+                                ? destinationStockpile
+                                : destinationWaste,
+                            itemAsString: (destination) {
+                              return destination.destinationName ?? '';
+                            },
                             onChanged: (value) {
                               ref
                                   .read(taskFormProvider.notifier)
-                                  .setDestination(value.toString());
+                                  .setDestination(value);
                             })
                         : Container(),
                     currentStep < 4

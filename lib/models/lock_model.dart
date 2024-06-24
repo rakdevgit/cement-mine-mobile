@@ -1,26 +1,26 @@
 class LockModel {
-  bool pitIDisFixed;
+  bool pitisFixed;
   bool pitBenchLocationisFixed;
-  bool loadingUnitIDisFixed;
+  bool loadingUnitisFixed;
   bool loadingOperatorisFixed;
   LockModel({
-    required this.pitIDisFixed,
+    required this.pitisFixed,
     required this.pitBenchLocationisFixed,
-    required this.loadingUnitIDisFixed,
+    required this.loadingUnitisFixed,
     required this.loadingOperatorisFixed,
   });
 
   LockModel copyWith({
-    bool? pitIDisFixed,
+    bool? pitisFixed,
     bool? pitBenchLocationisFixed,
-    bool? loadingUnitIDisFixed,
+    bool? loadingUnitisFixed,
     bool? loadingOperatorisFixed,
   }) {
     return LockModel(
-      pitIDisFixed: pitIDisFixed ?? this.pitIDisFixed,
+      pitisFixed: pitisFixed ?? this.pitisFixed,
       pitBenchLocationisFixed:
           pitBenchLocationisFixed ?? this.pitBenchLocationisFixed,
-      loadingUnitIDisFixed: loadingUnitIDisFixed ?? this.loadingUnitIDisFixed,
+      loadingUnitisFixed: loadingUnitisFixed ?? this.loadingUnitisFixed,
       loadingOperatorisFixed:
           loadingOperatorisFixed ?? this.loadingOperatorisFixed,
     );
