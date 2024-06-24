@@ -7,6 +7,7 @@ import 'package:oremetrics/widgets/trips_filter_widget.dart';
 import '../Provider/selected_tripfilter_provider.dart';
 import '../Provider/trips_provider.dart';
 import '../const/constant.dart';
+import '../data/dummy_data.dart';
 import '../widgets/page.dart';
 import '../widgets/trips_card_widget.dart';
 
@@ -27,9 +28,9 @@ class _TripsPageState extends ConsumerState<TripsPage> {
         ? displayTrips = trips
         : filter == TripType.minerals
             ? displayTrips =
-                trips.where((trip) => trip.material == 'Mineral').toList()
+                trips.where((trip) => trip.material == material[0]).toList()
             : displayTrips =
-                trips.where((trip) => trip.material == 'Waste').toList();
+                trips.where((trip) => trip.material != material[0]).toList();
 
     return Screen(
         appBar: AppBar(
@@ -73,7 +74,7 @@ class _TripsPageState extends ConsumerState<TripsPage> {
                   SvgPicture.asset('assets/icons/stone.svg',
                       width: 20, height: 20),
                   Text(
-                    ' ${trips.where((trip) => trip.material == 'Mineral').length}',
+                    ' ${trips.where((trip) => trip.material == material[0]).length}',
                     style: const TextStyle(
                       color: Color(0xFF1E1E1E),
                       fontSize: 16,
@@ -88,7 +89,7 @@ class _TripsPageState extends ConsumerState<TripsPage> {
                   SvgPicture.asset('assets/icons/waste.svg',
                       width: 17, height: 17),
                   Text(
-                    ' ${trips.where((trip) => trip.material == 'Waste').length}',
+                    ' ${trips.where((trip) => trip.material != material[0]).length}',
                     style: const TextStyle(
                       color: Color(0xFF1E1E1E),
                       fontSize: 16,

@@ -75,6 +75,17 @@ class TripDetailScreen extends StatelessWidget {
             title: 'Material',
             value: trip.material ?? 'N/A',
           ),
+          trip.subGrade == null
+              ? Container()
+              : const SizedBox(
+                  height: 30,
+                ),
+          trip.subGrade == null
+              ? Container()
+              : TripDetailsRow(
+                  title: 'Sub Grade',
+                  value: trip.subGrade ?? 'N/A',
+                ),
           const SizedBox(
             height: 30,
           ),

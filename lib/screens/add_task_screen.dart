@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oremetrics/Provider/edit_mode_provider.dart';
+import 'package:oremetrics/Provider/initial_form_provider.dart';
 import 'package:oremetrics/Provider/trips_provider.dart';
 import 'package:oremetrics/widgets/button_widget.dart';
 import 'package:oremetrics/widgets/drop_down_widget.dart';
@@ -16,6 +17,7 @@ import '../Provider/lock_provider.dart';
 import '../Provider/task_form_provider.dart';
 import '../const/constant.dart';
 import '../data/dummy_data.dart';
+// import '../models/initial_form_model.dart';
 import '../widgets/page.dart';
 
 class NewTaskPage extends ConsumerStatefulWidget {
@@ -31,6 +33,14 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
   final Stopwatch _stopwatch = Stopwatch();
   Timer? _timer;
   String requiredTime = '00:00:00';
+  // List<Pit?> pit = [];
+  // List<Loading?> loadingUnit = [];
+  // List<Operator?> loadingOperator = [];
+  // List<String?> material = [];
+  // List<Dumper?> dumper = [];
+  // List<Operator?> dumperOperator = [];
+  // List<Destination?> destinationStockpile = [];
+  // List<Destination?> destinationWaste = [];
 
   @override
   void dispose() {
@@ -40,6 +50,24 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
 
   @override
   Widget build(BuildContext context) {
+    // final formdata = ref.watch(initialFormProvider);
+
+    // formdata.when(
+    //   data: (completeData) {
+    //     pit = completeData?.data?.pits ?? [];
+    //     loadingUnit = completeData?.data?.loading ?? [];
+    //     loadingOperator = completeData?.data?.loadingOperator ?? [];
+    //     material = completeData?.data?.material ?? [];
+    //     dumper = completeData?.data?.dumper ?? [];
+    //     dumperOperator = completeData?.data?.dumperOperator ?? [];
+    //     destinationStockpile = completeData?.data?.destinationStockpile ?? [];
+    //     destinationWaste = completeData?.data?.destinationWaste ?? [];
+
+    //     return completeData;
+    //   },
+    //   loading: () => null,
+    //   error: (error, stack) => null,
+    // );
     final currentStep = ref.watch(currentStepProvider);
     final taskForm = ref.watch(taskFormProvider);
     final locks = ref.watch(lockProvider);
@@ -103,7 +131,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                   'New Task',
                   style: TextStyle(
                     color: Color(0xFF303030),
-                    fontSize: 22,
+                    fontSize: 25,
                     fontWeight: FontWeight.w600,
                     height: 0,
                   ),
@@ -127,6 +155,9 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                     taskForm.loadingUnitID != null &&
                     taskForm.loadingOperator != null &&
                     taskForm.material != null &&
+                    (taskForm.material == material[0]
+                        ? taskForm.subGrade != null
+                        : true) &&
                     taskForm.dumperID != null &&
                     taskForm.dumperOperator != null)
             ? ButtonWidget(
@@ -202,7 +233,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               )
             : null,
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: 25),
           DropDownWidget(
               hint: "Pit ID",
               selectedItem: taskForm.pitID,
@@ -248,12 +279,29 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
           DropDownWidget(
               selectedItem: taskForm.material,
               hint: "Material",
-              options: material,
+              options: editModeOn ? [] : material,
               onChanged: (value) {
+                if (value.toString() != material[0]) {
+                  ref.read(taskFormProvider.notifier).setSubGrade('null');
+                }
                 ref
                     .read(taskFormProvider.notifier)
                     .setMaterial(value.toString());
               }),
+          taskForm.material == material[0]
+              ? const SizedBox(height: 25)
+              : Container(),
+          taskForm.material == material[0]
+              ? DropDownWidget(
+                  hint: "Sub Grade",
+                  options: editModeOn ? [] : subGrade,
+                  selectedItem: taskForm.subGrade,
+                  onChanged: (value) {
+                    ref
+                        .read(taskFormProvider.notifier)
+                        .setSubGrade(value.toString());
+                  })
+              : Container(),
           const SizedBox(height: 25),
           DropDownWidget(
               selectedItem: taskForm.dumperID,
@@ -325,8 +373,9 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
   }
 
   scrollDown() {
+    final taskForm = ref.read(taskFormProvider);
     _scrollController.animateTo(
-      670,
+      taskForm.material == material[0] ? 745 : 670,
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeIn,
     );

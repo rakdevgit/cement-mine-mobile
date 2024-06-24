@@ -14,6 +14,7 @@ class DropDownWidget extends ConsumerStatefulWidget {
     this.showSearchBox = false,
     this.isfixed,
     required this.selectedItem,
+    this.enabled = true,
   });
   final String? selectedItem;
   final String hint;
@@ -21,6 +22,7 @@ class DropDownWidget extends ConsumerStatefulWidget {
   final void Function(dynamic)? onChanged;
   final bool showSearchBox;
   final bool? isfixed;
+  final bool enabled;
   @override
   ConsumerState<DropDownWidget> createState() => _DropDownWidgetState();
 }
@@ -29,6 +31,7 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
   @override
   Widget build(BuildContext context) {
     return DropdownSearch(
+        enabled: widget.enabled,
         selectedItem: widget.selectedItem,
         clearButtonProps: ClearButtonProps(
           icon: widget.isfixed != null

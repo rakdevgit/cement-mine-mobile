@@ -4,6 +4,7 @@ import 'package:oremetrics/models/task_model.dart';
 import 'package:resize/resize.dart';
 
 import '../const/constant.dart';
+import '../data/dummy_data.dart';
 
 class TripsCardWidget extends StatelessWidget {
   const TripsCardWidget({super.key, required this.trip});
@@ -28,7 +29,7 @@ class TripsCardWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  trip.material == 'Mineral'?
+                  trip.material == material[0]?
                   SvgPicture.asset('assets/icons/stone.svg', width: 20.w, height: 20.h):
                   SvgPicture.asset('assets/icons/waste.svg', width: 17.w, height: 17.h),
                   const SizedBox(

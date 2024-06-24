@@ -4,6 +4,7 @@ class TaskModel {
   String? loadingUnitID;
   String? loadingOperator;
   String? material;
+  String? subGrade;
   String? dumperID;
   String? dumperOperator;
   String? loadingStartTime;
@@ -16,6 +17,7 @@ class TaskModel {
     required this.loadingUnitID,
     required this.loadingOperator,
     required this.material,
+    required this.subGrade,
     required this.dumperID,
     required this.dumperOperator,
     required this.loadingStartTime,
@@ -29,6 +31,7 @@ class TaskModel {
     String? loadingUnitID,
     String? loadingOperator,
     String? material,
+    String? subGrade,
     String? dumperID,
     String? dumperOperator,
     String? loadingStartTime,
@@ -41,6 +44,7 @@ class TaskModel {
       loadingUnitID: loadingUnitID ?? this.loadingUnitID,
       loadingOperator: loadingOperator ?? this.loadingOperator,
       material: material ?? this.material,
+      subGrade: subGrade == 'null' ? null : subGrade ?? this.subGrade ,
       dumperID: dumperID ?? this.dumperID,
       dumperOperator: dumperOperator ?? this.dumperOperator,
       loadingStartTime: loadingStartTime ?? this.loadingStartTime,

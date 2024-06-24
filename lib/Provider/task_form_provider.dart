@@ -11,6 +11,7 @@ class TaskForm extends StateNotifier<TaskModel> {
             loadingUnitID: null,
             loadingOperator: null,
             material: null,
+            subGrade: null,
             dumperID: null,
             dumperOperator: null,
             loadingStartTime: null,
@@ -35,6 +36,10 @@ class TaskForm extends StateNotifier<TaskModel> {
 
   void setMaterial(String value) {
     state = state.copyWith(material: value);
+  }
+
+  void setSubGrade(String value) {
+    state = state.copyWith(subGrade: value);
   }
 
   void setDumperID(String value) {
@@ -68,6 +73,7 @@ class TaskForm extends StateNotifier<TaskModel> {
         loadingOperator:
             lockState.loadingOperatorisFixed ? state.loadingOperator : null,
         material: null,
+        subGrade: null,
         dumperID: null,
         dumperOperator: null,
         loadingStartTime: null,

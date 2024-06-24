@@ -5,6 +5,7 @@ import 'package:oremetrics/widgets/line_chart_card.dart';
 import 'package:resize/resize.dart';
 
 
+import '../data/dummy_data.dart';
 import '../widgets/dashboard_material_card.dart';
 import '../widgets/dashboard_target_card.dart';
 import '../widgets/dashboard_top.dart';
@@ -32,17 +33,17 @@ class DashboardPage extends StatelessWidget {
         SizedBox(height: 15.h),
         const DashboardTargetCard(),
         const SizedBox(height: 10),
-        const Row(
+         Row(
           children: [
             DashboardMaterialCardWidget(
-              title: 'Mineral',
+              title: material[0],
               iconPath: 'assets/icons/stone.svg',
               value: 23,
-              boxColor: Color(0xFFFFF6DD),
-              textColor: Color(0xFFFFC000),
+              boxColor: const Color(0xFFFFF6DD),
+              textColor: const Color(0xFFFFC000),
             ),
-            SizedBox(width: 10),
-            DashboardMaterialCardWidget(
+            const SizedBox(width: 10),
+            const DashboardMaterialCardWidget(
               title: 'Waste',
               iconPath: 'assets/icons/waste.svg',
               value: 10,

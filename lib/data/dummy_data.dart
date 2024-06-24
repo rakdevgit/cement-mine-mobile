@@ -1,27 +1,34 @@
-    final pitId = ['Pit 1', 'Pit 2', 'Pit 3'];
-    final pitBenchLocation = ['220', '380', '460', '500'];
-    final loadingUnitId = [
-      'EXc-1',
-      'EXc-2',
-      'EXc-3',
-      'EXc-4',
-      'EXc-5',
-      'EXc-6',
-    ];
-    final loadingOperator = [
-      'Aarav Sharma',
-      'Rohan Patel',
-      'Vihaan Gupta',
-      'Arjun Mehta',
-      'Rahul Singh',
-      'Anirudh Desai',
-      'Karan Kapoor',
-      'Siddharth Rao',
-      'Manish Verma',
-      'Amit Joshi',
-    ];
+final pitId = ['Pit 1', 'Pit 2', 'Pit 3'];
+final pitBenchLocation = ['220', '380', '460', '500'];
+final loadingUnitId = [
+  'EXc-1',
+  'EXc-2',
+  'EXc-3',
+  'EXc-4',
+  'EXc-5',
+  'EXc-6',
+];
 
-    final material = ['Mineral', 'Waste'];
+final loadingOperator = [
+  'Aarav Sharma',
+  'Rohan Patel',
+  'Vihaan Gupta',
+  'Arjun Mehta',
+  'Rahul Singh',
+  'Anirudh Desai',
+  'Karan Kapoor',
+  'Siddharth Rao',
+  'Manish Verma',
+  'Amit Joshi',
+];
+
+final material = ['Bauxite', 'Waste','Subgrade','Top Soil'];
+
+final subGrade = [
+  'Below 40% Al2O3',
+  '40% to below 45% Al2O3',
+  '45% to below 50% Al2O3',
+];
 
     final dumperId = [
       'MH31A1234',

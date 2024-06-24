@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:oremetrics/const/constant.dart';
 import 'package:oremetrics/widgets/text_field_widget.dart';
 import 'package:resize/resize.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'login_screen.dart';
 
@@ -112,7 +114,14 @@ class ProfilePage extends StatelessWidget {
                             ),
                             hint: 'Email',
                             text: '251, London Street, Nagpur, 440033'),
-                            const SizedBox(height: 30),
+                        const SizedBox(height: 30),
+                        AspectRatio(
+                          aspectRatio: 1.5,
+                          child: Image.asset(
+                            'assets/images/map.jpg',
+                            fit: BoxFit. fill,
+                          ),
+                        ),
                       ],
                     ),
                   )
@@ -121,7 +130,10 @@ class ProfilePage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: IconButton(
-                    onPressed: () {
+                    onPressed: () async {
+                      SharedPreferences.getInstance().then((prefs) {
+                        prefs.remove('loginData');
+                      });
                       Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
