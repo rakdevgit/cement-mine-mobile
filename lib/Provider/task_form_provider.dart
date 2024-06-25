@@ -7,6 +7,7 @@ import 'lock_provider.dart';
 class TaskForm extends StateNotifier<TaskModel> {
   TaskForm()
       : super(TaskModel(
+            id: null,
             pit: null,
             pitBenchLocation: null,
             loadingUnit: null,
@@ -18,6 +19,10 @@ class TaskForm extends StateNotifier<TaskModel> {
             loadingStartTime: null,
             loadingEndTime: null,
             destination: null));
+
+  void setId(String value) {
+    state = state.copyWith(id: value);
+  }
 
   void setpit(Pit value) {
     state = state.copyWith(pit: value);
@@ -66,6 +71,7 @@ class TaskForm extends StateNotifier<TaskModel> {
   void reset(WidgetRef ref) {
     final lockState = ref.read(lockProvider);
     state = TaskModel(
+        id: null,
         pit: lockState.pitisFixed ? state.pit : null,
         pitBenchLocation:
             lockState.pitBenchLocationisFixed ? state.pitBenchLocation : null,

@@ -37,7 +37,7 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
     return DropdownSearch(
         enabled: widget.enabled,
         filterFn: widget.filterfn,
-        // selectedItem: widget.selectedItem,
+        selectedItem: widget.selectedItem,
         clearButtonProps: ClearButtonProps(
           icon: widget.isfixed != null
               ? widget.isfixed!

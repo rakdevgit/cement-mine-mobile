@@ -12,6 +12,7 @@ import 'package:oremetrics/widgets/timer_frame_widget.dart';
 import 'package:intl/intl.dart';
 import 'package:resize/resize.dart';
 
+import '../Provider/api_provider.dart';
 import '../Provider/current_step_provider.dart';
 import '../Provider/lock_provider.dart';
 import '../Provider/task_form_provider.dart';
@@ -47,6 +48,42 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
   void dispose() {
     _timer?.cancel();
     super.dispose();
+  }
+
+  void startloading() async {
+    final taskForm = ref.read(taskFormProvider);
+    final api = ref.read(apiProvider);
+    final response = await api.startLoading(
+      pitId: taskForm.pit?.id ?? '',
+      benchId: taskForm.pitBenchLocation?.id ?? '',
+      loadingId: taskForm.loadingUnit?.id ?? '',
+      loadingOperatorId: taskForm.loadingOperator?.id ?? '',
+      material: taskForm.material ?? '',
+      dumperId: taskForm.dumper?.id ?? '',
+      dumperOperatorId: taskForm.dumperOperator?.id ?? '',
+      startTime: taskForm.loadingStartTime ?? '',
+    );
+    if (response != null) {
+      ref.read(taskFormProvider.notifier).setId(response);
+    }
+  }
+
+  void endLoading() async {
+    final taskForm = ref.read(taskFormProvider);
+    final api = ref.read(apiProvider);
+    await api.endLoading(
+      tripId: taskForm.id ?? '',
+      endTime: taskForm.loadingEndTime ?? '',
+    );
+  }
+
+  void createTrip() async {
+    final taskForm = ref.read(taskFormProvider);
+    final api = ref.read(apiProvider);
+    await api.createTrip(
+      tripId: taskForm.id ?? '',
+      destinationId: taskForm.destination?.id ?? '',
+    );
   }
 
   @override
@@ -177,6 +214,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                         ? null
                         : () {
                             if (currentStep == 4) {
+                              createTrip();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: const Text(
@@ -205,6 +243,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                                     .setLoadingStartTime(dateFormat
                                         .format(DateTime.now())
                                         .toString());
+                                startloading();
                                 _stopwatch.start();
                                 _timer = Timer.periodic(
                                     const Duration(seconds: 1), (timer) {
@@ -217,6 +256,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                                     .setLoadingEndTime(dateFormat
                                         .format(DateTime.now())
                                         .toString());
+                                endLoading();
                                 requiredTime =
                                     '${_stopwatch.elapsed.inHours.toString().padLeft(2, '0')}:${(_stopwatch.elapsed.inMinutes % 60).toString().padLeft(2, '0')}:${(_stopwatch.elapsed.inSeconds % 60).toString().padLeft(2, '0')}';
                                 _stopwatch.stop();
@@ -239,23 +279,32 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
           const SizedBox(height: 25),
           DropDownWidget(
               hint: "Pit ID",
-              // selectedItem: taskForm.pit?.pitName,
+              selectedItem: taskForm.pit?.pitName,
               options: pit,
               isfixed: locks.pitisFixed,
               itemAsString: (pit) {
+                if (pit is String) {
+                  return pit;
+                }
                 return pit.pitName ?? '';
               },
               onChanged: (value) {
                 ref.read(taskFormProvider.notifier).setpit(value as Pit);
+                ref
+                    .read(taskFormProvider.notifier)
+                    .setPitBenchLocation(Bench(benchName: 'null'));
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-            // selectedItem: taskForm.pitBenchLocation?.benchName,
+            selectedItem: taskForm.pitBenchLocation?.benchName,
             hint: "Pit Bench Location",
             options: pitBench
                 ?.where((element) => element?.pit == taskForm.pit?.id)
                 .toList(),
             itemAsString: (pitBench) {
+              if (pitBench is String) {
+                return pitBench;
+              }
               return pitBench.benchName ?? '';
             },
             isfixed: locks.pitBenchLocationisFixed,
@@ -265,10 +314,13 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
           ),
           const SizedBox(height: 25),
           DropDownWidget(
-              // selectedItem: taskForm.loadingUnit?.unitId,
+              selectedItem: taskForm.loadingUnit?.unitId,
               hint: "Loading Unit ID",
               options: loadingUnit,
               itemAsString: (loadingUnit) {
+                if (loadingUnit is String) {
+                  return loadingUnit;
+                }
                 return loadingUnit.unitId ?? '';
               },
               isfixed: locks.loadingUnitisFixed,
@@ -277,10 +329,13 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              // selectedItem: taskForm.loadingOperator?.operatorName,
+              selectedItem: taskForm.loadingOperator?.operatorName,
               hint: "Loading Operator",
               options: loadingOperator,
               itemAsString: (loadingOperator) {
+                if (loadingOperator is String) {
+                  return loadingOperator;
+                }
                 return loadingOperator.operatorName ?? '';
               },
               isfixed: locks.loadingOperatorisFixed,
@@ -289,7 +344,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              // selectedItem: taskForm.material,
+              selectedItem: taskForm.material,
               hint: "Material",
               options: editModeOn ? [] : material,
               onChanged: (value) {
@@ -316,10 +371,13 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               : Container(),
           const SizedBox(height: 25),
           DropDownWidget(
-              // selectedItem: taskForm.dumper?.dumperNumber,
+              selectedItem: taskForm.dumper?.dumperNumber,
               hint: "Dumper ID",
               options: dumper,
               itemAsString: (dumper) {
+                if (dumper is String) {
+                  return dumper;
+                }
                 return dumper.dumperNumber ?? '';
               },
               onChanged: (value) {
@@ -327,10 +385,13 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
               }),
           const SizedBox(height: 25),
           DropDownWidget(
-              // selectedItem: taskForm.dumperOperator?.operatorName,
+              selectedItem: taskForm.dumperOperator?.operatorName,
               hint: "Dumper Operator",
               options: dumperOperator,
               itemAsString: (dumperOperator) {
+                if (dumperOperator is String) {
+                  return dumperOperator;
+                }
                 return dumperOperator.operatorName ?? '';
               },
               onChanged: (value) {
@@ -346,7 +407,7 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                     currentStep > 2
                         ? TextFieldWidget(
                             hint: 'Loading Start Time',
-                            text: taskForm.loadingStartTime.toString(),
+                            text: taskForm.loadingStartTime ?? '',
                           )
                         : Container(),
                     currentStep > 2 ? const SizedBox(height: 25) : Container(),
@@ -370,6 +431,9 @@ class _NewTaskPageState extends ConsumerState<NewTaskPage> {
                                 ? destinationStockpile
                                 : destinationWaste,
                             itemAsString: (destination) {
+                              if (destination is String) {
+                                return destination;
+                              }
                               return destination.destinationName ?? '';
                             },
                             onChanged: (value) {
