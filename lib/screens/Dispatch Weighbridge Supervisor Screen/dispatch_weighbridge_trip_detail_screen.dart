@@ -1,0 +1,146 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:oremetrics/models/task_model.dart';
+import 'package:oremetrics/widgets/page.dart';
+import 'package:oremetrics/widgets/trip_details_row.dart';
+import 'package:resize/resize.dart';
+
+import '../../const/constant.dart';
+
+class DispatchWeighbridgeTripDetailScreen extends StatefulWidget {
+  const DispatchWeighbridgeTripDetailScreen(
+      {super.key, required this.trip, required this.completed});
+  final TaskModel trip;
+  final bool completed;
+
+  @override
+  State<DispatchWeighbridgeTripDetailScreen> createState() =>
+      _DispatchWeighbridgeTripDetailScreenState();
+}
+
+class _DispatchWeighbridgeTripDetailScreenState
+    extends State<DispatchWeighbridgeTripDetailScreen> {
+  TextEditingController inputController = TextEditingController();
+  bool obsecureText = true;
+
+  @override
+  Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Colors.white,
+      statusBarIconBrightness: Brightness.dark,
+    ));
+
+    return Screen(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          surfaceTintColor: Colors.transparent,
+          title: Text(
+            widget.trip.dumper?.dumperNumber ?? 'Trip Details',
+            style: const TextStyle(
+              color: Color(0xFF1E1E1E),
+              fontSize: 22,
+              fontWeight: FontWeight.w600,
+              height: 0,
+            ),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 20),
+              child: CircleAvatar(
+                backgroundColor:
+                    widget.completed ? Colors.green : Colors.orange,
+                radius: 7,
+              ),
+            ),
+          ],
+        ),
+        children: [
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Pit ID',
+            value: widget.trip.pit?.pitName ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Pit Bench Location',
+            value: widget.trip.pitBenchLocation?.benchName ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Unit Loading ID',
+            value: widget.trip.loadingUnit?.loadingUnit?.unitId ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Loading Operator',
+            value: widget.trip.loadingOperator?.operatorName ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Material',
+            value: widget.trip.material ?? 'N/A',
+          ),
+          widget.trip.subGrade == null
+              ? Container()
+              : const SizedBox(
+                  height: 30,
+                ),
+          widget.trip.subGrade == null
+              ? Container()
+              : TripDetailsRow(
+                  title: 'Sub Grade',
+                  value: widget.trip.subGrade ?? 'N/A',
+                ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Dumper ID',
+            value: widget.trip.dumper?.dumperNumber ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Dumper Operator',
+            value: widget.trip.dumperOperator?.operatorName ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Loading Start Time',
+            value: widget.trip.loadingStartTime ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Loading End Time',
+            value: widget.trip.loadingEndTime ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+          TripDetailsRow(
+            title: 'Destination',
+            value: widget.trip.destination?.destinationName ?? 'N/A',
+          ),
+          const SizedBox(
+            height: 28,
+          ),
+        ]);
+  }
+}

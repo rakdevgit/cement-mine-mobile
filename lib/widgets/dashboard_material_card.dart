@@ -25,10 +25,13 @@ class DashboardMaterialCardWidget extends StatelessWidget {
         height: 90,
         child: Row(
           children: [
-            Column(
-              children: [
-                BoxIconWidget(color: boxColor, iconPath: iconPath),
-              ],
+            Container(
+              margin: EdgeInsets.all(5),
+              child: Column(
+                children: [
+                  BoxIconWidget(color: boxColor, iconPath: iconPath),
+                ],
+              ),
             ),
             Expanded(child: Container()),
             Column(

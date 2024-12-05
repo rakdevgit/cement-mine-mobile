@@ -16,9 +16,12 @@ class DashboardTargetCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const BoxIconWidget(
-                  color: Color(0xFFE0FFF7),
-                  iconPath: 'assets/icons/mining.svg'),
+              Container(
+                margin: EdgeInsets.all(5),
+                child: const BoxIconWidget(
+                    color: Color(0xFFE0FFF7),
+                    iconPath: 'assets/icons/mining.svg'),
+              ),
               SizedBox(
                 width: 141.w,
                 child: const Text(

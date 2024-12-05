@@ -4,7 +4,7 @@ class TaskModel {
   String? id;
   Pit? pit;
   Bench? pitBenchLocation;
-  Loading? loadingUnit;
+  ShiftData? loadingUnit;
   Operator? loadingOperator;
   String? material;
   String? subGrade;
@@ -13,6 +13,9 @@ class TaskModel {
   String? loadingStartTime;
   String? loadingEndTime;
   Destination? destination;
+  Plant? plant;
+  String? section;
+  String? moistureContent;
 
   TaskModel({
     required this.id,
@@ -27,22 +30,27 @@ class TaskModel {
     required this.loadingStartTime,
     required this.loadingEndTime,
     required this.destination,
+    required this.section,
+    required this.moistureContent,
+    required this.plant,
   });
 
-  TaskModel copyWith({
-    String? id,
-    Pit? pit,
-    Bench? pitBenchLocation,
-    Loading? loadingUnit,
-    Operator? loadingOperator,
-    String? material,
-    String? subGrade,
-    Dumper? dumper,
-    Operator? dumperOperator,
-    String? loadingStartTime,
-    String? loadingEndTime,
-    Destination? destination,
-  }) {
+  TaskModel copyWith(
+      {String? id,
+      Pit? pit,
+      Bench? pitBenchLocation,
+      ShiftData? loadingUnit,
+      Operator? loadingOperator,
+      String? material,
+      String? subGrade,
+      Dumper? dumper,
+      Operator? dumperOperator,
+      String? loadingStartTime,
+      String? loadingEndTime,
+      Destination? destination,
+      Plant? plant,
+      String? section,
+      String? moistureContent}) {
     return TaskModel(
       id: id ?? this.id,
       pit: pit ?? this.pit,
@@ -58,6 +66,9 @@ class TaskModel {
       loadingStartTime: loadingStartTime ?? this.loadingStartTime,
       loadingEndTime: loadingEndTime ?? this.loadingEndTime,
       destination: destination ?? this.destination,
+      plant: plant ?? this.plant,
+      section: section ?? this.section,
+      moistureContent: moistureContent ?? this.moistureContent,
     );
   }
 }

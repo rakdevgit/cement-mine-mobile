@@ -64,7 +64,7 @@ class _TabsScreenState extends State<TabsScreen> {
                 label: 'Dashboard',
               ),
               const BottomNavigationBarItem(
-                icon: Icon(Icons.add_box_outlined),
+                icon: Icon(Icons.add_box),
                 label: 'Add Task',
               ),
               BottomNavigationBarItem(

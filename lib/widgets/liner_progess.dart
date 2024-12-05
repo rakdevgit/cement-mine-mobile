@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:resize/resize.dart';
 
+import '../const/resizing.dart';
+
 class LinearProgressWidget extends StatelessWidget {
   const LinearProgressWidget(
       {super.key,
@@ -16,6 +18,8 @@ class LinearProgressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig.init(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -25,34 +29,42 @@ class LinearProgressWidget extends StatelessWidget {
           style: const TextStyle(
             color: Color(0xFF909090),
             fontSize: 12,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
+            fontFamily: 'Lato',
             height: 0,
           ),
         ),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              '${value}T',
-              style: TextStyle(
-                color: color,
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                height: 0,
+            Container(
+              // margin: const EdgeInsets.only(left: 25),
+              child: Text(
+                '${value}T',
+                style: TextStyle(
+                  color: color,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Lato',
+                  height: 0,
+                ),
               ),
             ),
             const SizedBox(width: 10),
             SizedBox(
-              width: 150.w,
+              width: 145.0.w(),
               child: LinearProgressIndicator(
                 backgroundColor: const Color(0xFFECECEC),
                 borderRadius: BorderRadius.circular(10),
                 minHeight: 10,
                 value: progress,
+                semanticsValue: "Sagar",
+                semanticsLabel: "100",
                 color: color,
               ),
             ),
           ],
-        )
+        ),
       ],
     );
   }

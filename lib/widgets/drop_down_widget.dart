@@ -9,24 +9,28 @@ class DropDownWidget extends ConsumerStatefulWidget {
   const DropDownWidget({
     super.key,
     this.itemAsString,
-    required this.hint,
-    required this.options,
+    this.hint,
+    this.options,
     this.onChanged,
     this.filterfn,
     this.showSearchBox = false,
     this.isfixed,
     this.selectedItem,
     this.enabled = true,
+    this.dropdownBuilder,
   });
+
   final String Function(dynamic)? itemAsString;
   final String? selectedItem;
-  final String hint;
+  final String? hint;
   final List<dynamic>? options;
   final void Function(dynamic)? onChanged;
   final bool Function(dynamic, String)? filterfn;
   final bool showSearchBox;
   final bool? isfixed;
   final bool enabled;
+  final Widget Function(BuildContext, dynamic)? dropdownBuilder;
+
   @override
   ConsumerState<DropDownWidget> createState() => _DropDownWidgetState();
 }
@@ -38,6 +42,7 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
         enabled: widget.enabled,
         filterFn: widget.filterfn,
         selectedItem: widget.selectedItem,
+        dropdownBuilder: widget.dropdownBuilder,
         clearButtonProps: ClearButtonProps(
           icon: widget.isfixed != null
               ? widget.isfixed!
@@ -67,21 +72,66 @@ class _DropDownWidgetState extends ConsumerState<DropDownWidget> {
                   .read(lockProvider.notifier)
                   .fixLoadingOperator(!widget.isfixed!);
             }
+
+            if (widget.hint == 'Material') {
+              ref.read(lockProvider.notifier).fixMinerals(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Stockpile') {
+              ref.read(lockProvider.notifier).fixStockpile(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Plant ID') {
+              ref.read(lockProvider.notifier).fixPlantID(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Moisture Content') {
+              ref
+                  .read(lockProvider.notifier)
+                  .fixMoistureContent(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Loading Operator') {
+              ref
+                  .read(lockProvider.notifier)
+                  .fixLoadingOperator(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Loading Operator') {
+              ref
+                  .read(lockProvider.notifier)
+                  .fixLoadingOperator(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Loading Unit ID') {
+              ref
+                  .read(lockProvider.notifier)
+                  .fixLoadingUnitID(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Material') {
+              ref.read(lockProvider.notifier).fixMinerals(!widget.isfixed!);
+            }
+
+            if (widget.hint == 'Section') {
+              ref.read(lockProvider.notifier).fixSection(!widget.isfixed!);
+            }
           },
         ),
         popupProps: PopupProps.menu(
           showSearchBox:
-              (widget.options?.length ?? 0) > 5 ? widget.showSearchBox : false,
+              (widget.options?.length ?? 0) > 5 ? true : widget.showSearchBox,
           searchDelay: Duration.zero,
           constraints: BoxConstraints.tightForFinite(
               height: (widget.options?.length ?? 0) == 0
-                  ? 60
-                  : (widget.options?.length ?? 0) < 5
-                      ? (widget.options?.length ?? 0) * 60
-                      : 300),
+                  ? 130
+                  : (widget.options?.length ?? 0) < 2
+                      ? (widget.options?.length ?? 0) * 180
+                      : 200),
           searchFieldProps: TextFieldProps(
             maxLines: 1,
             decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
               ),

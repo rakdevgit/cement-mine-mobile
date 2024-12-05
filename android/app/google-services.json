@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "282502088652",
+    "project_id": "demoapp-492d9",
+    "storage_bucket": "demoapp-492d9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282502088652:android:43db8c277aee4f32137f69",
+        "android_client_info": {
+          "package_name": "com.example.oremetrics"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_qItBGx1kL8nYwmSublaUtkReVB7N1Y0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

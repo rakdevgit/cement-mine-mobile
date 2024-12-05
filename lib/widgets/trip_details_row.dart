@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:resize/resize.dart';
 
-class TripDetailsRow extends StatelessWidget {
-  const TripDetailsRow({super.key, required this.title, required this.value});
+class TripDetailsRow extends StatefulWidget {
+  const TripDetailsRow({
+    super.key,
+    required this.title,
+    this.value,
+    // Step 2
+  });
+
   final String title;
-  final String value;
+  final String? value;
+
+  @override
+  State<TripDetailsRow> createState() => _TripDetailsRowState();
+}
+
+class _TripDetailsRowState extends State<TripDetailsRow> {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -12,22 +24,22 @@ class TripDetailsRow extends StatelessWidget {
         SizedBox(
           width: 120.w,
           child: Text(
-            '$title :',
+            '${widget.title} :',
             style: const TextStyle(
               color: Color(0xFF908F8F),
               fontSize: 12,
               fontWeight: FontWeight.w400,
-              height: 0,
+              height: 1,
             ),
           ),
         ),
         SizedBox(
-          width: 150.w,
+          // width: 100.w,
           child: Text(
-            value,
+            widget.value ?? '',
             style: const TextStyle(
               color: Color(0xFF1E1E1E),
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: FontWeight.w400,
               height: 0,
             ),

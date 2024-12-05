@@ -9,12 +9,14 @@ class TripDetailScreen extends StatelessWidget {
       {super.key, required this.trip, required this.completed});
   final TaskModel trip;
   final bool completed;
+
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
       statusBarIconBrightness: Brightness.dark,
     ));
+
     return Screen(
         appBar: AppBar(
           backgroundColor: Colors.transparent,
@@ -59,7 +61,7 @@ class TripDetailScreen extends StatelessWidget {
           ),
           TripDetailsRow(
             title: 'Unit Loading ID',
-            value: trip.loadingUnit?.unitId ?? 'N/A',
+            value: trip.loadingUnit?.loadingUnit?.unitId ?? 'N/A',
           ),
           const SizedBox(
             height: 30,

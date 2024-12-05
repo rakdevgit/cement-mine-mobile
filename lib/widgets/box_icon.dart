@@ -3,10 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:resize/resize.dart';
 
 class BoxIconWidget extends StatelessWidget {
-  const BoxIconWidget({super.key, required this.color, required this.iconPath});
+  const BoxIconWidget({super.key, required this.color, this.iconPath});
 
   final Color color;
-  final String iconPath;
+  final String? iconPath;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class BoxIconWidget extends StatelessWidget {
             ),
           ),
         ),
-        SvgPicture.asset(iconPath, width: 30.w, height: 36.h),
+        SvgPicture.asset(iconPath!, width: 30.w, height: 36.h),
       ],
     );
   }
